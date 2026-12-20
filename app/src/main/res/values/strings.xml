@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cuttle</string>
+    <string name="nav_queue">Queue</string>
+    <string name="nav_playlists">Playlists</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+    <string name="clear_history_title">Clear download history?</string>
+    <string name="clear_history_body">This removes all saved entries from Cuttle’s local history database.</string>
+    <string name="clear_history_delete_files">Also delete media files from device storage</string>
+</resources>
