@@ -5,16 +5,11 @@ package app.cuttle.data.extractor
  * and the fallback static image/carousel extractor.
  *
  * Always runs anonymous by default (`allowStoredCookies = false`) and only retries
- * with domain-scoped cookies after the user explicitly opts in via the isolated WebView.
+ * with domain-scoped cookies after the user explicitly opts in via [IsolatedCookieWebView].
  */
 interface ExtractorRepository {
-    suspend fun extractMedia(
+    suspend fun probe(
         url: String,
         allowStoredCookies: Boolean = false,
-    ): ExtractionOutcome<ExtractedMedia>
-
-    suspend fun extractPlaylist(
-        url: String,
-        allowStoredCookies: Boolean = false,
-    ): ExtractionOutcome<ExtractedPlaylist>
+    ): ExtractionResult
 }

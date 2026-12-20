@@ -13,7 +13,7 @@ import javax.inject.Singleton
 
 /**
  * Isolated Netscape cookie file store inside `filesDir/cookies/` (excluded from Android backup).
- * Cookies are never loaded unless an extraction failed with AUTH_REQUIRED / AGE_RESTRICTED
+ * Cookies are never loaded unless an extraction failed with `AuthRequired`
  * and the user explicitly opted in.
  */
 @Singleton
@@ -49,12 +49,23 @@ class CookieStoreBridge @Inject constructor(
     }
 
     suspend fun clearCookiesForDomain(domain: String) = withContext(Dispatchers.IO) {
+        val sanitized = domain.replace(Regex("[^a-zA-Z0-9._-]"), "_")
         cookiesDir.listFiles()?.forEach { file ->
-            if (file.name.contains(domain.replace(Regex("[^a-zA-Z0-9._-]"), "_"))) {
+            if (file.name.contains(sanitized)) {
                 file.delete()
             }
         }
         authCookieDao.deleteByDomain(domain)
+    }
+
+    suspend fun clearCookiesForPlatform(platform: MediaPlatform) = withContext(Dispatchers.IO) {
+        val prefix = "${platform.name.lowercase()}_"
+        cookiesDir.listFiles()?.forEach { file ->
+            if (file.name.startsWith(prefix)) {
+                file.delete()
+            }
+        }
+        authCookieDao.deleteByPlatform(platform)
     }
 
     suspend fun clearAllCookies() = withContext(Dispatchers.IO) {

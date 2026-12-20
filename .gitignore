@@ -31,3 +31,16 @@ Thumbs.db
 *.aab
 *.ap_
 *.dex
+
+# Local agent / skill tooling & Node artifacts
+.agents/
+.claude/
+.cursor/
+.windsurf/
+.gemini/
+.codex/
+skills/
+skills-lock.json
+node_modules/
+package.json
+package-lock.json

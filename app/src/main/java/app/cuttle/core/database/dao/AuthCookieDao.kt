@@ -23,6 +23,9 @@ interface AuthCookieDao {
     @Query("DELETE FROM auth_cookies WHERE domain = :domain")
     suspend fun deleteByDomain(domain: String)
 
+    @Query("DELETE FROM auth_cookies WHERE platform = :platform")
+    suspend fun deleteByPlatform(platform: MediaPlatform)
+
     @Query("DELETE FROM auth_cookies")
     suspend fun clearAll()
 }

@@ -11,9 +11,12 @@ data class MediaFormatOption(
     val mediaType: MediaType,
     val container: String,
     val resolution: String? = null,
+    val height: Int? = null,
     val bitrateKbps: Int? = null,
     val fileSizeBytes: Long? = null,
     val directUrl: String? = null,
+    val hasVideo: Boolean = false,
+    val hasAudio: Boolean = false,
 )
 
 @Serializable
@@ -27,7 +30,7 @@ data class ExtractedMedia(
     val thumbnailUrl: String? = null,
     val durationSeconds: Long? = null,
     val formats: List<MediaFormatOption> = emptyList(),
-    /** Populated by fallback image/carousel extractor for multi-photo pins & Instagram carousels. */
+    /** Populated by CarouselFallbackExtractor for static Pinterest pins & Instagram photo carousels. */
     val imageUrls: List<String> = emptyList(),
     val usedAuthCookies: Boolean = false,
 )
@@ -50,29 +53,41 @@ data class ExtractedPlaylist(
     val entries: List<PlaylistEntryPreview>,
 )
 
-sealed interface ExtractionOutcome<out T> {
-    data class Success<T>(val data: T) : ExtractionOutcome<T>
-    data class Failure(val error: ExtractionError) : ExtractionOutcome<Nothing>
+/**
+ * Unified extraction outcome returned by [ExtractorRepository.probe].
+ */
+sealed interface ExtractionResult {
+    data class SingleMedia(val media: ExtractedMedia) : ExtractionResult
+    data class Playlist(val playlist: ExtractedPlaylist) : ExtractionResult
+
+    /** Emitted on auth, age-gate, or rate-limit errors so UI can offer IsolatedCookieWebView. */
+    data class AuthRequired(
+        val platform: MediaPlatform,
+        val url: String,
+        val domain: String,
+        val reason: String,
+    ) : ExtractionResult
+
+    data class Error(val error: ExtractionError) : ExtractionResult
+}
+
+sealed interface ExtractorInitState {
+    data object Idle : ExtractorInitState
+    data object Initializing : ExtractorInitState
+    data object Ready : ExtractorInitState
+    data class Failed(val message: String) : ExtractorInitState
 }
 
 sealed class ExtractionError(val code: String, val message: String) {
-    /** Triggers the optional isolated WebView cookie-grabber prompt. */
-    class AuthRequired(val platform: MediaPlatform, val domain: String, detail: String) :
-        ExtractionError("AUTH_REQUIRED", detail)
-
-    /** Triggers the optional isolated WebView cookie-grabber prompt. */
-    class AgeRestricted(val platform: MediaPlatform, val domain: String, detail: String) :
-        ExtractionError("AGE_RESTRICTED", detail)
-
     class UnsupportedUrl(detail: String) :
         ExtractionError("UNSUPPORTED_URL", detail)
 
     class NetworkFailure(detail: String) :
         ExtractionError("NETWORK_ERROR", detail)
 
+    class RateLimited(detail: String) :
+        ExtractionError("RATE_LIMITED", detail)
+
     class Unknown(detail: String) :
         ExtractionError("UNKNOWN", detail)
-
-    val requiresCookiePrompt: Boolean
-        get() = this is AuthRequired || this is AgeRestricted
 }

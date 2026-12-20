@@ -6,121 +6,73 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 
 /**
- * Aquatic Pop-Art palette tokens.
+ * Fallback Material 3 palettes used on Android < 12 or when Dynamic Color is disabled.
  *
- * Light mode  = "Reef Pop"    (airy seafoam canvas, deep navy ink borders, flat cyan/coral/navy accents)
- * Dark mode   = "Abyssal Pop" (deep trench navy canvas, crisp reef-blue borders, calm cyan/coral pops)
+ * Strictly adheres to:
+ * - One cool-slate grey family (zero mixed warm/cool greys)
+ * - One locked primary accent (calm slate-blue `#2563EB` light / `#93C5FD` dark)
+ * - Complete M3 tonal surface container elevation ladder
  */
-object CuttlePalette {
-    // --- Reef Pop (Light) ---
-    val ReefCanvas = Color(0xFFF2FAFB)
-    val ReefSurface = Color(0xFFFFFFFF)
-    val ReefSurfaceWell = Color(0xFFE1F2F6)
-    val ReefSurfaceElevated = Color(0xFFFAFEFF)
-    val ReefInk = Color(0xFF0A1D33)
-    val ReefInkMuted = Color(0xFF425B75)
-    val ReefBorder = Color(0xFF0A1D33)
-    val ReefBorderSubtle = Color(0xFF9AC0CF)
-
-    val ReefCyan = Color(0xFF00B4D8)
-    val ReefCyanPressed = Color(0xFF0096B4)
-    val ReefOnCyan = Color(0xFF041626)
-
-    val ReefCoral = Color(0xFFFF5E5B)
-    val ReefCoralPressed = Color(0xFFE54845)
-    val ReefOnCoral = Color(0xFFFFFFFF)
-
-    val ReefNavy = Color(0xFF0D2C54)
-    val ReefNavyPressed = Color(0xFF081F3D)
-    val ReefOnNavy = Color(0xFFFFFFFF)
-
-    val ReefSeafoam = Color(0xFF2EC4B6)
-    val ReefWarning = Color(0xFFFF9F1C)
-    val ReefError = Color(0xFFD9383A)
-
-    // Transatlantic frosted tint (Reef Pop)
-    val ReefGlassShaderTint = Color(0xA6FFFFFF)      // ~65% alpha over live AGSL/blur backdrop
-    val ReefGlassFallbackTint = Color(0xE8F7FDFF)    // ~91% alpha crisp translucent fallback
-    val ReefGlassRimHighlight = Color(0xCCFFFFFF)
-
-    // --- Abyssal Pop (Dark) ---
-    val AbyssCanvas = Color(0xFF061321)
-    val AbyssSurface = Color(0xFF0C2138)
-    val AbyssSurfaceWell = Color(0xFF122C47)
-    val AbyssSurfaceElevated = Color(0xFF153252)
-    val AbyssInk = Color(0xFFEBF7FB)
-    val AbyssInkMuted = Color(0xFF92B3C9)
-    val AbyssBorder = Color(0xFF2E638C)
-    val AbyssBorderStrong = Color(0xFF8BE5F4)
-
-    val AbyssCyan = Color(0xFF29D9F5)
-    val AbyssCyanPressed = Color(0xFF17BBD6)
-    val AbyssOnCyan = Color(0xFF031524)
-
-    val AbyssCoral = Color(0xFFFF6F6B)
-    val AbyssCoralPressed = Color(0xFFE45753)
-    val AbyssOnCoral = Color(0xFF210707)
-
-    val AbyssNavy = Color(0xFF2D5E8E)
-    val AbyssNavyPressed = Color(0xFF224A72)
-    val AbyssOnNavy = Color(0xFFF2FAFF)
-
-    val AbyssSeafoam = Color(0xFF42DFCF)
-    val AbyssWarning = Color(0xFFFFB547)
-    val AbyssError = Color(0xFFFF666B)
-
-    // Transatlantic frosted tint (Abyssal Pop)
-    val AbyssGlassShaderTint = Color(0xAD0B2036)     // ~68% alpha over live AGSL/blur backdrop
-    val AbyssGlassFallbackTint = Color(0xEA0C2239)   // ~92% alpha crisp translucent fallback
-    val AbyssGlassRimHighlight = Color(0x4D9AEBF8)
-}
-
-internal val ReefPopColorScheme: ColorScheme = lightColorScheme(
-    primary = CuttlePalette.ReefCyan,
-    onPrimary = CuttlePalette.ReefOnCyan,
-    primaryContainer = Color(0xFFC2F0FA),
-    onPrimaryContainer = CuttlePalette.ReefInk,
-    secondary = CuttlePalette.ReefCoral,
-    onSecondary = CuttlePalette.ReefOnCoral,
-    secondaryContainer = Color(0xFFFFDDDC),
-    onSecondaryContainer = Color(0xFF4A0A09),
-    tertiary = CuttlePalette.ReefNavy,
-    onTertiary = CuttlePalette.ReefOnNavy,
-    tertiaryContainer = Color(0xFFD6E4F5),
-    onTertiaryContainer = CuttlePalette.ReefNavy,
-    background = CuttlePalette.ReefCanvas,
-    onBackground = CuttlePalette.ReefInk,
-    surface = CuttlePalette.ReefSurface,
-    onSurface = CuttlePalette.ReefInk,
-    surfaceVariant = CuttlePalette.ReefSurfaceWell,
-    onSurfaceVariant = CuttlePalette.ReefInkMuted,
-    outline = CuttlePalette.ReefBorder,
-    outlineVariant = CuttlePalette.ReefBorderSubtle,
-    error = CuttlePalette.ReefError,
-    onError = Color.White,
+internal val CuttleLightColorScheme: ColorScheme = lightColorScheme(
+    primary = Color(0xFF1D5FA7),
+    onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFD6E4F7),
+    onPrimaryContainer = Color(0xFF0A284B),
+    secondary = Color(0xFF4F5D6E),
+    onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFFDDE5EF),
+    onSecondaryContainer = Color(0xFF14202E),
+    tertiary = Color(0xFF3E5673),
+    onTertiary = Color(0xFFFFFFFF),
+    tertiaryContainer = Color(0xFFD8E4F2),
+    onTertiaryContainer = Color(0xFF112338),
+    background = Color(0xFFF7F9FC),
+    onBackground = Color(0xFF161A20),
+    surface = Color(0xFFF7F9FC),
+    onSurface = Color(0xFF161A20),
+    surfaceVariant = Color(0xFFE1E6EE),
+    onSurfaceVariant = Color(0xFF47505C),
+    surfaceContainerLowest = Color(0xFFFFFFFF),
+    surfaceContainerLow = Color(0xFFF1F4F9),
+    surfaceContainer = Color(0xFFEBEEF4),
+    surfaceContainerHigh = Color(0xFFE4E8F0),
+    surfaceContainerHighest = Color(0xFFDDE2EB),
+    outline = Color(0xFF727B88),
+    outlineVariant = Color(0xFFC5CCD6),
+    error = Color(0xFFBA1A1A),
+    onError = Color(0xFFFFFFFF),
+    errorContainer = Color(0xFFFFDAD6),
+    onErrorContainer = Color(0xFF410002),
 )
 
-internal val AbyssalPopColorScheme: ColorScheme = darkColorScheme(
-    primary = CuttlePalette.AbyssCyan,
-    onPrimary = CuttlePalette.AbyssOnCyan,
-    primaryContainer = Color(0xFF0E495C),
-    onPrimaryContainer = Color(0xFFBDF4FF),
-    secondary = CuttlePalette.AbyssCoral,
-    onSecondary = CuttlePalette.AbyssOnCoral,
-    secondaryContainer = Color(0xFF5A2123),
-    onSecondaryContainer = Color(0xFFFFDAD8),
-    tertiary = CuttlePalette.AbyssNavy,
-    onTertiary = CuttlePalette.AbyssOnNavy,
-    tertiaryContainer = Color(0xFF1A3A5C),
-    onTertiaryContainer = Color(0xFFD4E9FF),
-    background = CuttlePalette.AbyssCanvas,
-    onBackground = CuttlePalette.AbyssInk,
-    surface = CuttlePalette.AbyssSurface,
-    onSurface = CuttlePalette.AbyssInk,
-    surfaceVariant = CuttlePalette.AbyssSurfaceWell,
-    onSurfaceVariant = CuttlePalette.AbyssInkMuted,
-    outline = CuttlePalette.AbyssBorder,
-    outlineVariant = Color(0xFF1B3C59),
-    error = CuttlePalette.AbyssError,
-    onError = Color(0xFF2B070A),
+internal val CuttleDarkColorScheme: ColorScheme = darkColorScheme(
+    primary = Color(0xFF93C5FD),
+    onPrimary = Color(0xFF062C56),
+    primaryContainer = Color(0xFF154375),
+    onPrimaryContainer = Color(0xFFD6E7FF),
+    secondary = Color(0xFFB4C1D1),
+    onSecondary = Color(0xFF202C3A),
+    secondaryContainer = Color(0xFF364352),
+    onSecondaryContainer = Color(0xFFD4E0EE),
+    tertiary = Color(0xFFA8C0DC),
+    onTertiary = Color(0xFF162C44),
+    tertiaryContainer = Color(0xFF2D435C),
+    onTertiaryContainer = Color(0xFFD3E3F7),
+    background = Color(0xFF101318),
+    onBackground = Color(0xFFE3E7EE),
+    surface = Color(0xFF101318),
+    onSurface = Color(0xFFE3E7EE),
+    surfaceVariant = Color(0xFF404854),
+    onSurfaceVariant = Color(0xFFBFC7D4),
+    surfaceContainerLowest = Color(0xFF0B0E12),
+    surfaceContainerLow = Color(0xFF171B21),
+    surfaceContainer = Color(0xFF1C2027),
+    surfaceContainerHigh = Color(0xFF252A32),
+    surfaceContainerHighest = Color(0xFF2F353F),
+    outline = Color(0xFF88919E),
+    outlineVariant = Color(0xFF3E4652),
+    error = Color(0xFFFFB4AB),
+    onError = Color(0xFF690005),
+    errorContainer = Color(0xFF93000A),
+    onErrorContainer = Color(0xFFFFDAD6),
 )

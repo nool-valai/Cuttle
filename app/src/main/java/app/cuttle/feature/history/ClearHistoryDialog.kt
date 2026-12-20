@@ -1,15 +1,22 @@
 package app.cuttle.feature.history
 
-import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.DeleteSweep
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -17,18 +24,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.unit.dp
 import app.cuttle.core.database.entity.MediaPlatform
-import app.cuttle.core.designsystem.component.BubbleButton
-import app.cuttle.core.designsystem.component.BubbleButtonStyle
-import app.cuttle.core.designsystem.theme.CuttleBorderWidth
-import app.cuttle.core.designsystem.theme.CuttleShapeTokens
+import app.cuttle.core.designsystem.theme.CuttleRadius
 import app.cuttle.core.designsystem.theme.CuttleSpacing
-import app.cuttle.core.designsystem.theme.CuttleTheme
 
 /**
- * Clears the Room download history log and offers an optional toggle to also
- * remove the downloaded media files from device storage via MediaStoreManager.
+ * Standard Material 3 AlertDialog for clearing download history with an optional
+ * toggle to also delete the underlying media files via MediaStore.
  */
 @Composable
 fun ClearHistoryDialog(
@@ -36,67 +42,75 @@ fun ClearHistoryDialog(
     onDismiss: () -> Unit,
     onConfirm: (deleteMediaFiles: Boolean) -> Unit,
 ) {
+    val haptics = LocalHapticFeedback.current
     var deleteMediaFiles by remember { mutableStateOf(false) }
 
-    Dialog(onDismissRequest = onDismiss) {
-        Surface(
-            shape = CuttleShapeTokens.Dialog,
-            color = MaterialTheme.colorScheme.surface,
-            border = BorderStroke(CuttleBorderWidth.Crisp, CuttleTheme.colors.border),
-        ) {
-            Column(
-                modifier = Modifier.padding(CuttleSpacing.xl),
-                verticalArrangement = Arrangement.spacedBy(CuttleSpacing.md),
-            ) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        shape = CuttleRadius.Dialog,
+        icon = { Icon(Icons.Outlined.DeleteSweep, contentDescription = null) },
+        title = {
+            Text(
+                text = if (scopedPlatform == null) {
+                    "Clear download history?"
+                } else {
+                    "Clear ${scopedPlatform.displayName} history?"
+                },
+            )
+        },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(CuttleSpacing.md)) {
                 Text(
-                    text = if (scopedPlatform == null) {
-                        "Clear download history?"
-                    } else {
-                        "Clear ${scopedPlatform.displayName} history?"
-                    },
-                    style = MaterialTheme.typography.headlineSmall,
-                )
-                Text(
-                    text = "Removes saved records from Cuttle’s local Room database.",
+                    text = "This removes saved records from Cuttle’s local database.",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = CuttleTheme.colors.inkMuted,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .clip(CuttleRadius.Input)
+                        .clickable {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            deleteMediaFiles = !deleteMediaFiles
+                        }
+                        .padding(vertical = CuttleSpacing.xs),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Checkbox(
                         checked = deleteMediaFiles,
-                        onCheckedChange = { deleteMediaFiles = it },
+                        onCheckedChange = {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            deleteMediaFiles = it
+                        },
                     )
                     Text(
-                        text = "Also delete media files via MediaStore",
+                        text = "Also delete media files from device storage",
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.weight(1f),
                     )
                 }
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(CuttleSpacing.sm),
-                ) {
-                    BubbleButton(
-                        onClick = onDismiss,
-                        style = BubbleButtonStyle.OUTLINED,
-                        modifier = Modifier.weight(1f),
-                    ) {
-                        Text("Cancel")
-                    }
-                    BubbleButton(
-                        onClick = { onConfirm(deleteMediaFiles) },
-                        style = BubbleButtonStyle.CORAL,
-                        modifier = Modifier.weight(1f),
-                    ) {
-                        Text("Clear")
-                    }
-                }
             }
-        }
-    }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Cancel")
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = {
+                    haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                    onConfirm(deleteMediaFiles)
+                },
+                shape = CuttleRadius.Pill,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.error,
+                    contentColor = MaterialTheme.colorScheme.onError,
+                ),
+            ) {
+                Text("Clear")
+            }
+        },
+    )
 }
